@@ -1,12 +1,13 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Note Link mini — v0.7.0-mini-fix20r1</title>
+<title>Note Link mini — single file (mini-fix20 + toolbar tweaks)</title>
 <style>
 :root{
   --ink:#e6f1ff; --ink-dim:#9bd6e9; --bg:#0b1020;
   --panel:#101827; --accent:#3f78ff; --accent-weak:#2a54ff;
   --ok:#20e3c2; --muted:#2a3550; --shadow:0 10px 24px rgba(0,0,0,.45);
-  --topbar-h:44px; --sidebar-top:44px; --toolbar-w:56px; --zoom:1;
+  --topbar-h:44px; --sidebar-top:44px; --toolbar-w:64px; /* ← 56→64 */
+  --zoom:1;
 }
 *{box-sizing:border-box} html,body{height:100%;margin:0}
 html{background:var(--bg);color:var(--ink);
@@ -35,16 +36,15 @@ header.topbar{
 }
 .sidebar .rail{width:100%; padding:6px; display:flex; flex-direction:column; gap:8px}
 .tool{
-  display:grid; place-items:center; width:100%; height:36px; border-radius:10px; cursor:pointer; user-select:none;
+  display:grid; place-items:center; width:100%; height:42px; /* ← 36→42 */
+  border-radius:10px; cursor:pointer; user-select:none;
   background:rgba(22,26,38,.75); border:1px solid rgba(50,60,100,.6);
-  outline:1px solid rgba(79,124,255,.35);
+  outline:1px solid rgba(79,124,255,.35); /* 細い青ライン */
   box-shadow:0 0 0 2px rgba(0,0,0,.12)
 }
-.tool svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} /* ← 18→20 */
 .tool:hover{outline:1px solid rgba(79,124,255,.5)}
-/* ★ ツール＝太め緑、⚙だけ細め緑 */
-.tool.active{outline:2px solid var(--ok)}
-.tool[data-tool="settings"].active{outline-width:1px}
+.tool.active{outline:1px solid var(--ok)} /* 緑&細め */
 .tool[data-tool="toggle"] svg{transition:transform .2s ease}
 .sidebar.collapsed .tool[data-tool="toggle"] svg{transform:rotate(180deg)}
 .sidebar.collapsed .rail > .tool:not([data-tool="toggle"]){display:none}
@@ -62,8 +62,11 @@ header.topbar{
 .panel .handle svg{width:16px;height:16px;stroke:var(--ink-dim)}
 .panel .row{display:flex; align-items:center; gap:10px; margin:10px 0}
 .panel .row label{width:110px;font-size:12px;color:var(--ink-dim)}
-.panel .close{margin-left:auto;height:26px;padding:0 10px;border-radius:8px;
-  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--ink);font-size:12px}
+.panel .close{
+  margin-left:auto; width:28px; height:28px; display:grid; place-items:center;
+  border-radius:8px; border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08); color:var(--ink); font-size:14px; line-height:1;
+}
 .panel .row button{height:26px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.08);color:#fff}
 
@@ -100,12 +103,12 @@ header.topbar{
   <button class="btn" id="btnPrint">印刷</button>
   <button class="btn" id="btnPng">PNG</button>
   <button class="btn" id="btnShare">共有</button>
-  <span class="build">build: mini-fix20r1</span>
+  <span class="build">build: mini-fix20 + toolbar tweaks</span>
 </header>
 
 <aside class="sidebar" id="sidebar">
   <div class="rail">
-    <!-- △/▽（底辺線あり） -->
+    <!-- △/▽ -->
     <button class="tool active" data-tool="toggle" data-tip="ツールバーの開閉">
       <svg viewBox="0 0 24 24"><path d="M5 15 L12 7 L19 15 M19 15 L5 15"/></svg>
     </button>
@@ -118,14 +121,20 @@ header.topbar{
     <button class="tool" data-tool="eraser" data-tip="消しゴム">
       <svg viewBox="0 0 24 24"><path d="M3 15l8-8 6 6-6 6H7zM13 7l4 4"/></svg>
     </button>
+    <!-- Hand(選択/パン) — 認識しやすい掌アウトライン -->
     <button class="tool" data-tool="hand" data-tip="選択/パン">
-      <svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 0 1 4 0v5M13 11V5a2 2 0 1 1 4 0v8M9 11a2 2 0 0 1 4 0v8l-2 2-4-4-2-6 2-1z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M7 11V6a1.8 1.8 0 1 1 3.6 0v5M10.6 11V5a1.8 1.8 0 1 1 3.6 0v6M14.2 11V6a1.8 1.8 0 1 1 3.6 0v8c0 1.5-1 3.2-2.2 4.2l-2.2 1.8-4.5-4.5-2-5 2.2-1z"/></svg>
     </button>
+    <!-- Keyboard（T代替） -->
     <button class="tool" data-tool="keyboard" data-tip="テキスト">
       <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 10h10M5 13h14"/></svg>
     </button>
+    <!-- 設定（午前中の白ギア風） -->
     <button class="tool" data-tool="settings" data-tip="ツール設定（表示/非表示）">
-      <svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM4 13h2l1 2-1 2H4l-1-2 1-2zm14 0h2l1 2-1 2h-2l-1-2 1-2zM8 4h2l2 1 2-1h2l1 2-1 2h-2l-2-1-2 1H8L7 6l1-2z"/></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/>
+        <path d="M4.5 12l2.2-.7.5-1.2-1.2-2.2L7 5.9l2.2 1.2 1.2-.5.7-2.3h2.1l.7 2.3 1.2.5 2.2-1.2 1.5 1.9-1.2 2.2.5 1.2 2.3.7v2.1l-2.3.7-.5 1.2 1.2 2.2-1.5 1.9-2.2-1.2-1.2.5-.7 2.3h-2.1l-.7-2.3-1.2-.5-2.2 1.2L6 18.6l1.2-2.2-.5-1.2L4.5 14z"/>
+      </svg>
     </button>
   </div>
 </aside>
@@ -135,9 +144,9 @@ header.topbar{
   <div class="handle" id="panelHandle" data-tip="ドラッグで移動">
     <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     <div id="panelTool">-</div>
-    <button class="close" id="panelClose">閉じる</button>
+    <button class="close" id="panelClose" aria-label="閉じる" title="閉じる">☒</button>
   </div>
-  <div class="row"><label>色</label><input type="color" id="uiColor" value="#cbe58a"></div>
+  <div class="row" id="rowColor"><label>色</label><input type="color" id="uiColor" value="#cbe58a"></div>
   <div class="row"><label>太さ</label><input type="range" min="1" max="60" value="4" id="uiSize"><span id="uiSizeVal">4px</span></div>
   <div class="row" id="rowAlpha"><label>不透明度</label><input type="range" min="10" max="100" value="100" id="uiAlpha"><span id="uiAlphaVal">100%</span></div>
   <div class="row" id="rowLineCap"><label>端の形</label>
@@ -197,16 +206,10 @@ function applyBars(){
 }
 function resize(){
   applyBars();
-  // ★ 直前のキャンバスを保存してからリサイズ（ズームで消えない）
-  const snap = snapshot();
   const r=viewport.getBoundingClientRect();
   W=Math.round(r.width/zoom); H=Math.round(r.height/zoom);
-  [cvGrid,cvGuide,cv].forEach(c=>{
-    c.width=Math.round(W*DPR); c.height=Math.round(H*DPR);
-    c.style.width=(W*zoom)+'px'; c.style.height=(H*zoom)+'px';
-  });
+  [cvGrid,cvGuide,cv].forEach(c=>{ c.width=Math.round(W*DPR); c.height=Math.round(H*DPR); c.style.width=(W*zoom)+'px'; c.style.height=(H*zoom)+'px'; });
   drawGrid();
-  restore(snap);
 }
 addEventListener('resize', resize);
 addEventListener('orientationchange', ()=>setTimeout(resize,50));
@@ -217,11 +220,15 @@ function setActiveTool(t){
   const prev=tool; perTool[prev] && Object.assign(perTool[prev], {color,size,alpha,cap,straight:straightToggle});
   tool=t; $$('.tool').forEach(b=>b.classList.toggle('active', b.dataset.tool===t));
   $('#panelTool').textContent=t;
+
   if(perTool[t]){ ({color,size,alpha=alpha,cap=cap,straight:straightToggle=false} = Object.assign({alpha,cap,straight:false}, perTool[t])); }
-  $('#rowAlpha').style.display   = (t==='marker') ? '' : 'none';
-  $('#rowLineCap').style.display = (t==='marker'||t==='pen') ? '' : 'none';
-  $('#rowStraight').style.display= (t==='pen'||t==='marker') ? '' : 'none';
-  $('#rowTextOps').style.display = (t==='keyboard') ? '' : 'none';
+
+  // 表示切替（※色行は消しゴム・ハンドでは非表示）
+  $('#rowColor').style.display    = (t==='eraser'||t==='hand') ? 'none' : '';
+  $('#rowAlpha').style.display    = (t==='marker') ? '' : 'none';
+  $('#rowLineCap').style.display  = (t==='marker'||t==='pen') ? '' : 'none';
+  $('#rowStraight').style.display = (t==='pen'||t==='marker') ? '' : 'none';
+  $('#rowTextOps').style.display  = (t==='keyboard') ? '' : 'none';
   syncUI();
 }
 $$('.tool').forEach(btn=>{
@@ -229,13 +236,24 @@ $$('.tool').forEach(btn=>{
     const t=btn.dataset.tool;
     if(t==='toggle'){ sidebar.classList.toggle('collapsed'); return; }
     if(t==='settings'){
-      panel.classList.toggle('show');
-      $$('.tool').forEach(b=>{ if(b.dataset.tool==='settings') b.classList.toggle('active', panel.classList.contains('show'));});
+      const on = !panel.classList.contains('show');
+      if(on) panel.classList.add('show'); else hidePanel();
+      // ⚙の緑化反映
+      $$('.tool').forEach(b=>{ if(b.dataset.tool==='settings') b.classList.toggle('active', on);});
       return;
     }
     setActiveTool(t);
   });
 });
+
+/* ==== パネルの show/close 一元管理 ==== */
+function hidePanel(){
+  panel.classList.remove('show');
+  const gear=$('.tool[data-tool="settings"]');
+  gear && gear.classList.remove('active');
+}
+$('#panelClose').addEventListener('click', hidePanel);
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') hidePanel(); });
 
 /* ==== panel drag (handle only) ==== */
 (()=>{
@@ -252,7 +270,6 @@ $$('.tool').forEach(btn=>{
   panel.addEventListener('pointermove',move,{passive:false});
   panel.addEventListener('pointerup',up,{passive:false});
   panel.addEventListener('pointercancel',up,{passive:false});
-  $('#panelClose').addEventListener('click',()=>panel.classList.remove('show'));
 })();
 
 /* ==== panel inputs ==== */
@@ -281,7 +298,7 @@ $('#btnZoomIn').addEventListener('click',()=>setZoom(zoom+0.1));
 $('#btnZoomOut').addEventListener('click',()=>setZoom(zoom-0.1));
 $('#btnZoomReset').addEventListener('click',()=>setZoom(1));
 
-/* ==== canvas/grid ==== */
+/* ==== canvas sizing ==== */
 function clear(c){ c.getContext('2d').clearRect(0,0,c.width,c.height) }
 function mmToPx(mm){ return mm*96/25.4*DPR }
 function drawGrid(){
@@ -306,8 +323,8 @@ function hexA(hex,a){const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(he
   const r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16); return `rgba(${r},${g},${b},${a})`;}
 function pt(e){
   const r=cv.getBoundingClientRect();
-  const x=(e.clientX - r.left)/zoom*DPR, y=(e.clientY - r.top)/zoom*DPR;
-  return {x,y};
+  const x=(e.clientX-r.left)/zoom*DPR, y=(e.clientY-r.top)/zoom*DPR;
+  return {x,y}
 }
 let drawing=false, startPt=null, panning=false, panStart=null, viewportOffset={x:0,y:0};
 
@@ -347,7 +364,7 @@ async function redo(){ const next=redoStack.pop(); if(!next) return; hist.push(s
 
 /* ==== pointer handlers ==== */
 cv.addEventListener('pointerdown', e=>{
-  if(tool==='hand'){ // パン
+  if(tool==='hand'){
     panning=true; panStart={x:e.clientX,y:e.clientY, vx:viewportOffset.x, vy:viewportOffset.y}; return;
   }
   e.preventDefault(); cv.setPointerCapture(e.pointerId);
@@ -357,8 +374,7 @@ cv.addEventListener('pointerdown', e=>{
 cv.addEventListener('pointermove', e=>{
   if(tool==='hand' && panning){
     const dx=e.clientX - panStart.x, dy=e.clientY - panStart.y;
-    viewportOffset = {x:panStart.vx+dx, y:panStart.vy+dy};               // ★ オフセット保持
-    viewport.style.translate = `${viewportOffset.x}px ${viewportOffset.y}px`;
+    viewport.style.translate = `${(viewportOffset.x=dx)}px ${(viewportOffset.y=dy)}px`;
     return;
   }
   if(!drawing) return;
@@ -372,10 +388,7 @@ cv.addEventListener('pointermove', e=>{
 cv.addEventListener('pointerup', ()=>{ drawing=false; startPt=null; clear(cvGuide); panning=false;},{passive:false});
 
 /* ==== keyboard ==== */
-addEventListener('keydown',e=>{ if(e.key==='Shift') straightKey=true;
-  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){ e.preventDefault(); undo(); }
-  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); }
-});
+addEventListener('keydown',e=>{ if(e.key==='Shift') straightKey=true; });
 addEventListener('keyup',e=>{ if(e.key==='Shift') straightKey=false; });
 
 /* ==== text ==== */
@@ -431,18 +444,10 @@ $('#btnShare').addEventListener('click',()=>{
   });
 });
 
-/* ==== Undo/Redo ボタンにバインド ==== */
-$('#btnUndo').addEventListener('click', ()=>undo());
-$('#btnRedo').addEventListener('click', ()=>redo());
-
 /* ==== init ==== */
 function init(){
   applyBars(); document.documentElement.style.setProperty('--zoom', zoom);
-  setActiveTool('pen');
-  panel.classList.remove('show');     // ★ 起動時は閉じる
-  setTimeout(resize,0);
-  // 初期の空スナップ（Undo有効化）
-  pushHistory();
+  setTimeout(resize,0); setActiveTool('pen'); panel.classList.add('show'); // 初回は表示
 }
 init();
 </script>
